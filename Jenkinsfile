@@ -16,6 +16,10 @@ pipeline {
         IMAGE = "sample-app:${env.BUILD_NUMBER}"
     }
 
+    triggers {
+        githubPush()
+    }
+
     stages {
         stage('Build') {
             steps {
