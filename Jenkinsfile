@@ -43,7 +43,12 @@ pipeline {
             }
         }
         stage('Deploy Staging') {
-            when { branch 'main' }
+            when {
+                anyOf {
+                    branch 'main'                            // job Multibranch
+                    expression { env.BRANCH_NAME == null }   // job Pipeline thường
+                }
+            }
             steps {
                 sh '''
                     docker rm -f sample-app-staging || true
@@ -52,7 +57,12 @@ pipeline {
             }
         }
         stage('Smoke Test') {
-            when { branch 'main' }
+            when {
+                anyOf {
+                    branch 'main'                            // job Multibranch
+                    expression { env.BRANCH_NAME == null }   // job Pipeline thường
+                }
+            }
             steps {
                 retry(5) {
                     sleep 2
